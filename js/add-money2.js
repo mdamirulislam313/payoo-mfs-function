@@ -1,18 +1,19 @@
-document.getElementById ('btn-add-money')
-.addEventListener ('click',function(event){
-   event.preventDefault();
-   
-   const addMoney = getInputFieldValueById('input-add-money');
-   const pinNumber = getInputFieldValueById('input-pin-number');
-//    wrong way to verify. do not it at your serious website
-   if(pinNumber === 1234){
+document.getElementById('btn-add-money').addEventListener('click', (event) => {
+  event.preventDefault();
+
+  const addMoney = getInputFieldValueById('input-add-money');
+  const pinNumber = parseInt(document.getElementById('input-pin-number').value);
+
+  if (pinNumber === 1234 && !isNaN(addMoney)) {
     const balance = getTextFieldValueById('account-balance');
     const newBalance = balance + addMoney;
     document.getElementById('account-balance').innerText = newBalance;
-   }
-    else{
-        alert('Failed to add the money.')
-    }
-    
 
-})
+    const p = document.createElement('p');
+    p.innerText = `Added: ${addMoney} Tk. Balance: ${newBalance}`;
+    document.getElementById('transaction-container').appendChild(p);
+    
+  } else {
+    alert('Wrong PIN or invalid amount!');
+  }
+});
